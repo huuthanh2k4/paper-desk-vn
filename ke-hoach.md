@@ -18,6 +18,7 @@
 - [ ] Kiểm tra smoke test trong sandbox sau khi advisory/dependency gate đạt và sandbox boundary được xác nhận; không broker/live
 
 ## Đợi kiểm tra
+- [ ] (25/12/2026) Mô phỏng 1 tuần (5 phiên) — 500 kịch bản synthetic (seed 1..500), bot SMA 5/20 HPG: tuần 5 phiên trung bình −0,01% (25,9% tuần lỗ / 22,1% tuần lãi / 52% không đổi), toàn kỳ 269 phiên trung bình −0,33% (54,0% lỗ) vs mua-nắm-giữ +4,66% (58,6% lãi); bot thắng mua-giữ 36,0% kịch bản. Kết quả: `ket-qua-test-1-tuan.md`, script `scripts/week_test.py`.
 - [ ] (25/12/2026) Test web Paper Desk full 269 phiên (chạy tăng tốc, bot SMA 5/20 trên HPG, DB test riêng `data/paper_1h_test.db`) — **đợi kiểm tra**: 269/269 phiên trong 31,6 giây, 0 lỗi HTTP; NAV 9.796.878 ₫ (−2,03%), 7 lệnh khớp (3 bán: 2 lỗ 1 lãi), token 60, xếp hạng D; kết quả ở `ket-qua-test-1h.md` + `data/paper_1h_result.json`.
 - [ ] (25/12/2026) Cấu hình LLM OpenAI-compatible cho Paper Desk (bàn giao) — **đợi kiểm tra** với key thật do user tự cấu hình. Đã thêm: `app/llm.py`, `GET /api/config` (không lộ secret), `POST /api/llm/chat` (OpenAI-compatible `/chat/completions`), `config.example.env`, README hướng dẫn. Test tự động: 28 passed (có test config/chat khi chưa cấu hình). Chưa test gọi API thật (cần key/base_url/model do user cung cấp).
 - [ ] SSI data-rights clarification — đợi kiểm tra (`nghien-cuu-bo-sung/05-ssi-data-rights.md`); đã đọc Terms EN/VI, xác định §3 chặn research/backtest/derived/share; có draft thư xin xác nhận; chưa gửi, chưa có trả lời.
