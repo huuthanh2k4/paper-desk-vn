@@ -1,0 +1,26 @@
+# local tooling / deps
+.tools/
+.pytest_cache/
+__pycache__/
+*.pyc
+
+# chat history (private)
+.chat-state/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# runtime DB & test artifacts
+data/*.db
+data/*.db-*
+data/*.log
+data/paper_1h_*.json
+data/_smoke*
+screenshots/
+ket-qua-test-1h.md
+
+# OS
+.DS_Store
+.gh_auth.log

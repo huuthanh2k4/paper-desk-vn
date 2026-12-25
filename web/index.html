@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#080b10" />
+  <title>Paper Desk · VN Equity Simulator</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" role="img"><path d="M8 31V9l8 9 8-13 8 26" /></svg>
+        </div>
+        <div>
+          <div class="brand-name">Paper Desk<span class="brand-dot">.</span></div>
+          <div class="brand-sub">VN EQUITY SIMULATOR</div>
+        </div>
+      </div>
+
+      <div class="session-strip">
+        <span class="sim-badge"><span class="pulse"></span> MÔ PHỎNG</span>
+        <span class="session-text" id="sessionText">Đang tải phiên…</span>
+        <span class="session-next" id="sessionNext"></span>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn ghost" id="resetBtn" type="button" title="Đặt lại tài khoản mô phỏng">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M20 20v-6h-6M5.6 15A7 7 0 0 0 19 12M18.4 9A7 7 0 0 0 5 12" /></svg>
+          Đặt lại
+        </button>
+        <button class="btn primary" id="advanceBtn" type="button">
+          Phiên tiếp theo
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="banner danger hidden" id="deathBanner" role="alert">
+      <strong>TÀI KHOẢN ĐÃ CHẾT TOKEN.</strong>
+      <span>Token về 0. Đặt lại ván mới để tiếp tục mô phỏng.</span>
+      <button class="btn small danger" id="deathResetBtn" type="button">Chơi lại</button>
+    </div>
+
+    <main class="content">
+      <section class="hero-grid">
+        <article class="card nav-card">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">Tổng tài sản</p>
+              <div class="nav-line">
+                <h1 id="navValue">10.000.000 <span>₫</span></h1>
+                <span class="pill" id="pnlPill">0,00%</span>
+              </div>
+              <p class="muted small" id="asOfText">—</p>
+            </div>
+            <div class="nav-side">
+              <div class="mini-stat">
+                <span>P&L ròng</span>
+                <strong id="pnlValue">0 ₫</strong>
+              </div>
+              <div class="mini-stat">
+                <span>Điểm kỷ luật</span>
+                <strong id="scoreValueMini">50</strong>
+              </div>
+            </div>
+          </div>
+          <div class="equity-wrap">
+            <div class="equity-chart" id="equityChart" aria-label="Đường vốn chủ sở hữu"></div>
+            <div class="equity-legend">
+              <span><i class="dot green"></i> NAV</span>
+              <span class="muted">Vốn gốc 10.000.000 ₫</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card token-card" id="tokenCard">
+          <div class="card-head compact">
+            <p class="eyebrow">Token sinh tồn</p>
+            <span class="status-chip alive" id="tokenStatus">Sống</span>
+          </div>
+          <div class="token-balance"><span id="tokenBalance">100</span><small>TOKEN</small></div>
+          <p class="token-rule" id="tokenRule">Lãi thì được thưởng, lỗ và phí thì bị trừ.</p>
+          <div class="token-meter"><span id="tokenMeter"></span></div>
+          <div class="token-breakdown" id="tokenBreakdown"></div>
+          <div class="token-foot">Tự động cập nhật theo NAV, drawdown và phí giao dịch.</div>
+        </article>
+
+        <article class="card account-card">
+          <div class="card-head compact">
+            <p class="eyebrow">Sức mua</p>
+            <span class="tag">T+2</span>
+          </div>
+          <dl class="stat-list">
+            <div><dt>Tiền mặt khả dụng</dt><dd id="cashAvailable">—</dd></div>
+            <div><dt>Tiền bán chờ về</dt><dd id="cashPending">—</dd></div>
+            <div><dt>Giá trị cổ phiếu</dt><dd id="positionsValue">—</dd></div>
+            <div><dt>Đòn bẩy / bán khống</dt><dd class="off">Không</dd></div>
+          </dl>
+          <div class="account-foot">
+            <span class="dot green"></span>
+            <span>Chỉ dùng tiền mặt khả dụng để mua</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="workspace-grid">
+        <aside class="card watchlist-card">
+          <div class="card-head compact">
+            <div>
+              <p class="eyebrow">Danh mục theo dõi</p>
+              <h2 class="card-title">Thị trường</h2>
+            </div>
+            <span class="tag" id="watchCount">0 mã</span>
+          </div>
+          <div class="watchlist" id="watchlist"></div>
+          <div class="watch-foot">
+            <span class="dot amber"></span>
+            <span>Dữ liệu tổng hợp, không phải giá thật</span>
+          </div>
+        </aside>
+
+        <section class="card chart-card">
+          <div class="chart-head">
+            <div class="symbol-head">
+              <div class="symbol-avatar" id="symbolAvatar">HPG</div>
+              <div>
+                <div class="symbol-title">
+                  <h2 id="symbolName">Hòa Phát</h2>
+                  <span class="tag" id="symbolSector">Thép</span>
+                </div>
+                <div class="symbol-price">
+                  <strong id="symbolPrice">—</strong>
+                  <span id="symbolChange">—</span>
+                </div>
+              </div>
+            </div>
+            <div class="range-tabs" id="rangeTabs" role="tablist" aria-label="Khoảng thời gian">
+              <button class="range-btn" data-range="30" type="button">1M</button>
+              <button class="range-btn active" data-range="60" type="button">3M</button>
+              <button class="range-btn" data-range="120" type="button">6M</button>
+            </div>
+          </div>
+          <div class="chart-box" id="chartBox">
+            <div class="chart-tooltip hidden" id="chartTooltip"></div>
+            <div id="priceChart" class="price-chart" aria-label="Biểu đồ giá"></div>
+          </div>
+          <div class="chart-legend">
+            <span><i class="line blue"></i> SMA 5</span>
+            <span><i class="line amber"></i> SMA 20</span>
+            <span><i class="bar green"></i><i class="bar red"></i> Khối lượng</span>
+            <span class="muted" id="chartRangeLabel">60 phiên gần nhất</span>
+          </div>
+        </section>
+
+        <aside class="card ticket-card">
+          <div class="card-head compact">
+            <div>
+              <p class="eyebrow">Phiếu lệnh</p>
+              <h2 class="card-title">Đặt lệnh</h2>
+            </div>
+            <span class="tag" id="ticketSymbol">HPG</span>
+          </div>
+
+          <div class="side-toggle" id="sideToggle" role="group" aria-label="Chiều lệnh">
+            <button class="side-btn buy active" data-side="BUY" type="button">MUA</button>
+            <button class="side-btn sell" data-side="SELL" type="button">BÁN</button>
+          </div>
+
+          <label class="field">
+            <span>Mã</span>
+            <select id="symbolSelect"></select>
+          </label>
+
+          <div class="field">
+            <span>Khối lượng <em>(bội số 100)</em></span>
+            <div class="qty-control">
+              <button type="button" class="qty-btn" id="qtyMinus" aria-label="Giảm 100">−</button>
+              <input id="qtyInput" type="number" min="100" step="100" value="100" inputmode="numeric" />
+              <button type="button" class="qty-btn" id="qtyPlus" aria-label="Tăng 100">+</button>
+            </div>
+            <div class="quick-row">
+              <button type="button" class="chip" data-qty="100">100</button>
+              <button type="button" class="chip" data-qty="500">500</button>
+              <button type="button" class="chip" data-qty="1000">1.000</button>
+              <button type="button" class="chip accent" id="maxQty">Tối đa</button>
+            </div>
+          </div>
+
+          <div class="quote-box">
+            <div class="quote-row"><span>Giá tham chiếu</span><strong id="refPrice">—</strong></div>
+            <div class="quote-row"><span>Ước tính khớp <em>(trượt 0,1%)</em></span><strong id="estPrice">—</strong></div>
+            <div class="quote-row"><span>Phí môi giới 0,15%</span><strong id="estFee">—</strong></div>
+            <div class="quote-row" id="taxRow"><span>Thuế bán 0,1%</span><strong id="estTax">—</strong></div>
+            <div class="quote-row total"><span id="totalLabel">Cần thanh toán</span><strong id="estTotal">—</strong></div>
+          </div>
+
+          <div class="buying-power">
+            <span id="powerLabel">Sức mua khả dụng</span>
+            <strong id="powerValue">—</strong>
+          </div>
+
+          <button class="btn submit buy" id="submitBtn" type="button">Đặt mua HPG</button>
+          <p class="ticket-note">
+            Khớp ở giá mở cửa phiên kế tiếp. Cổ phiếu và tiền bán đều chờ T+2.
+            <span class="muted">Đây là lệnh mô phỏng, không gửi đến sàn.</span>
+          </p>
+        </aside>
+      </section>
+
+      <section class="lower-grid">
+        <article class="card positions-card">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">Danh mục</p>
+              <h2 class="card-title">Vị thế đang mở</h2>
+            </div>
+            <span class="tag" id="positionCount">0 vị thế</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Mã</th><th class="num">KL</th><th class="num">Khả dụng</th><th class="num">Giá vốn</th><th class="num">Giá hiện tại</th><th class="num">Giá trị</th><th class="num">P&amp;L</th><th>T+2</th></tr>
+              </thead>
+              <tbody id="positionsBody"></tbody>
+            </table>
+          </div>
+          <div class="empty hidden" id="positionsEmpty">Chưa có vị thế. Đặt lệnh mua đầu tiên để bắt đầu.</div>
+        </article>
+
+        <article class="card metrics-card">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">Hiệu suất</p>
+              <h2 class="card-title">Chỉ số</h2>
+            </div>
+            <span class="grade-badge" id="gradeBadge">C</span>
+          </div>
+          <div class="metric-grid">
+            <div class="metric"><span>Lợi nhuận</span><strong id="mReturn">—</strong></div>
+            <div class="metric"><span>Drawdown tối đa</span><strong id="mDrawdown">—</strong></div>
+            <div class="metric"><span>Tỷ lệ thắng</span><strong id="mWinRate">—</strong></div>
+            <div class="metric"><span>Profit factor</span><strong id="mProfitFactor">—</strong></div>
+            <div class="metric"><span>Phí + thuế</span><strong id="mCosts">—</strong></div>
+            <div class="metric"><span>Vòng quay</span><strong id="mTurnover">—</strong></div>
+          </div>
+          <div class="lessons">
+            <p class="eyebrow">Bài học từ ván này</p>
+            <ul id="lessonsList"></ul>
+          </div>
+          <div class="bot-box">
+            <div>
+              <div class="bot-title"><span class="dot blue"></span> Bot SMA 5/20</div>
+              <div class="muted small" id="botText">Đang tắt · phân bổ 30% sức mua</div>
+            </div>
+            <label class="switch" aria-label="Bật bot SMA">
+              <input type="checkbox" id="botToggle" />
+              <span></span>
+            </label>
+          </div>
+        </article>
+      </section>
+
+      <section class="lower-grid wide-left">
+        <article class="card orders-card">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">Lịch sử</p>
+              <h2 class="card-title">Lệnh & khớp lệnh</h2>
+            </div>
+            <span class="tag" id="orderCount">0 lệnh</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>#</th><th>Mã</th><th>Chiều</th><th class="num">KL</th><th>Trạng thái</th><th class="num">Giá khớp</th><th class="num">Phí / thuế</th></tr>
+              </thead>
+              <tbody id="ordersBody"></tbody>
+            </table>
+          </div>
+          <div class="empty hidden" id="ordersEmpty">Chưa có lệnh nào.</div>
+        </article>
+
+        <article class="card journal-card">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">Nhật ký</p>
+              <h2 class="card-title">Hoạt động</h2>
+            </div>
+            <span class="tag">Mô phỏng</span>
+          </div>
+          <div class="journal" id="journal"></div>
+        </article>
+      </section>
+
+      <footer class="disclaimer">
+        <strong>Không phải tư vấn đầu tư.</strong>
+        Giá và khối lượng là dữ liệu tổng hợp do ứng dụng tạo ra, không phải dữ liệu thị trường thật.
+        Không có kết nối broker, không gửi lệnh thật, không dùng tiền thật.
+        Quy tắc HOSE như tick 10/50/100 ₫, biên ±7%, T+2, phí 0,15% và thuế bán 0,1% đang ở trạng thái giả định chờ xác minh nguồn chính thức.
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
