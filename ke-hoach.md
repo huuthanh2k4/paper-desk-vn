@@ -13,6 +13,7 @@
 - [ ] (Tạm dừng đến phiên sau) Agent chính rà consistency/citations; cần kiểm tra CPCV/full-text claims và thống nhất mọi label `verified/pending/partial`
 
 ## Chưa bắt đầu
+- [ ] (Ghi nhận 25/12/2026 — **chỉ làm sau khi test 1 giờ tổng hợp xong và user đồng ý**) Giai đoạn dữ liệu thực tế: hiển thị biểu đồ/bảng giá **thị trường thật** (từ trang sàn chính thức hoặc API có quyền sử dụng), nhưng **mua/bán vẫn chỉ ghi vào sổ mô phỏng** (không broker, không tiền thật, không gửi lệnh thật). Cần: xác minh quyền dữ liệu/license + điều khoản sử dụng (SSI/nguồn khác còn pending), chọn nguồn (API/feed hay đọc trang), xử lý realtime/delayed, lịch nghỉ, giữ nhãn giả định cho quy tắc chưa xác minh; không tự đổi khi chưa có đồng ý của user.
 - [ ] (Ghi nhận 25/12/2026, sau khi bàn giao) Huấn luyện model dự đoán giá/biến động từ lịch sử thị trường + thông tin thị trường + yếu tố ảnh hưởng (tin tức, vĩ mô, sự kiện); liên kết API cung cấp thông tin mới nhất để tránh quyết định trễ; chỉ dùng cho research/cảnh báo paper, không tự đặt lệnh thật. Cần: dữ liệu có license, pipeline đánh giá out-of-sample/walk-forward, kiểm soát leakage/lookahead, benchmark rõ.
 - [ ] Chốt shortlist 2–3 repo với code/data license và cách dùng rõ; `bt`/`backtesting.py` conditional candidates, chưa phê duyệt, data rights và security checks còn pending
 - [ ] Kiểm tra smoke test trong sandbox sau khi advisory/dependency gate đạt và sandbox boundary được xác nhận; không broker/live
