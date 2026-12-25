@@ -5,7 +5,6 @@
 **Nguyên tắc an toàn:** vòng đầu chỉ khảo sát tĩnh; không cài/chạy mã chưa kiểm tra, không gửi credentials hoặc dữ liệu cá nhân. Model free được ưu tiên; cạn quota thì chuyển sang free model khác, chỉ dùng API trả phí khi mọi lựa chọn free đã cạn. Webfetch/search thông thường trước, OpenCode Browse khi trang/PDF không đọc được hoặc cần tương tác. Repo không có license mã rõ hoặc dữ liệu không có quyền sử dụng sẽ bị loại khỏi shortlist dùng được. License không chứng minh mã an toàn.
 
 ## Đang làm
-- [ ] (25/12/2026) Test web Paper Desk ~1 giờ qua HTTP (bot SMA 5/20 HPG, 269 phiên, DB test riêng `data/paper_1h_test.db`) — đang chạy; kết quả ghi `ket-qua-test-1h.md`.
 - [ ] (24/12/2026) Paper Desk MVP đã dựng xong và kiểm thử (25 test + QA trình duyệt; xem `chuc-nang-hoan-thien.md`). Còn lại: xác minh điều khoản chính thức để bỏ nhãn "giả định", thêm adapter dữ liệu có license, chạy paper dài hơn trước khi bàn go-live gate.
 - [ ] (Đang chạy 24/12/2026) Chia các phần còn thiếu cho model free theo `phan-cong-free-models.md`; kết quả từng nhánh ghi vào `nghien-cuu-bo-sung/`, agent chính review rồi mới cập nhật tài liệu chính.
 - [ ] (Tạm dừng đến phiên sau) Hoàn tất các phần chưa xác minh: QĐ22 Appendix III bands/ticks/lots/sessions; QĐ23 band/tick/reference; QĐ1541 remaining VSDC rows; QĐ54 Art.2 cycle and stock allocation; direct tax clauses. Selected articles/rows already viewed are recorded in source notes.
@@ -19,6 +18,7 @@
 - [ ] Kiểm tra smoke test trong sandbox sau khi advisory/dependency gate đạt và sandbox boundary được xác nhận; không broker/live
 
 ## Đợi kiểm tra
+- [ ] (25/12/2026) Test web Paper Desk full 269 phiên (chạy tăng tốc, bot SMA 5/20 trên HPG, DB test riêng `data/paper_1h_test.db`) — **đợi kiểm tra**: 269/269 phiên trong 31,6 giây, 0 lỗi HTTP; NAV 9.796.878 ₫ (−2,03%), 7 lệnh khớp (3 bán: 2 lỗ 1 lãi), token 60, xếp hạng D; kết quả ở `ket-qua-test-1h.md` + `data/paper_1h_result.json`.
 - [ ] (25/12/2026) Cấu hình LLM OpenAI-compatible cho Paper Desk (bàn giao) — **đợi kiểm tra** với key thật do user tự cấu hình. Đã thêm: `app/llm.py`, `GET /api/config` (không lộ secret), `POST /api/llm/chat` (OpenAI-compatible `/chat/completions`), `config.example.env`, README hướng dẫn. Test tự động: 28 passed (có test config/chat khi chưa cấu hình). Chưa test gọi API thật (cần key/base_url/model do user cung cấp).
 - [ ] SSI data-rights clarification — đợi kiểm tra (`nghien-cuu-bo-sung/05-ssi-data-rights.md`); đã đọc Terms EN/VI, xác định §3 chặn research/backtest/derived/share; có draft thư xin xác nhận; chưa gửi, chưa có trả lời.
 - [ ] Consistency audit — đợi kiểm tra (`nghien-cuu-bo-sung/07-consistency-audit.md`); đã tìm 7 lỗi P0, đã thêm banner cảnh báo và sửa một số QĐ39 → QĐ54; còn phải dọn số liệu gốc trong `../../research/vn-market-data-research.md`.
